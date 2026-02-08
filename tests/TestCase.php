@@ -2,17 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Tests;
+namespace TeamRadHQ\PHPStan\Tests;
 
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\App;
 use Orchestra\Testbench\TestCase as Orchestra;
 use RuntimeException;
 use TeamRadHQ\PHPStan\Providers\PHPStanServiceProvider;
-use Tests\Fixtures\TestSetupException;
+use TeamRadHQ\PHPStan\Tests\Fixtures\HasPaths;
+use TeamRadHQ\PHPStan\Tests\Fixtures\TestSetupException;
 
 abstract class TestCase extends Orchestra
 {
+    use HasPaths;
+
     /**
      * @var Application|null The application instance
      */
@@ -54,7 +57,6 @@ abstract class TestCase extends Orchestra
      */
     protected function defineEnvironment($app): void
     {
-        // Setup default database to use sqlite :memory:
         $app['config']->set('database.default', 'testing');
         $app['config']->set('database.connections.testing', [
             'driver' => 'sqlite',

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature;
+namespace TeamRadHQ\PHPStan\Tests\Feature;
 
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Contracts\Container\BindingResolutionException;
@@ -15,8 +15,8 @@ use PHPUnit\Framework\Attributes\Group;
 use RuntimeException;
 use Symfony\Component\Console\Exception\CommandNotFoundException;
 use TeamRadHQ\PHPStan\Providers\PHPStanServiceProvider;
-use Tests\Fixtures\TestSetupException;
-use Tests\TestCase;
+use TeamRadHQ\PHPStan\Tests\Fixtures\TestSetupException;
+use TeamRadHQ\PHPStan\Tests\TestCase;
 
 #[CoversClass(PHPStanServiceProvider::class)]
 #[Group('Feature')]

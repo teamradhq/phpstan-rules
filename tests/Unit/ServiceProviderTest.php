@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit;
+namespace TeamRadHQ\PHPStan\Tests\Unit;
 
 use Illuminate\Support\Facades\Config;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use ReflectionClass;
 use TeamRadHQ\PHPStan\Providers\PHPStanServiceProvider;
-use Tests\Fixtures\TestSetupException;
-use Tests\TestCase;
+use TeamRadHQ\PHPStan\Tests\Fixtures\TestSetupException;
+use TeamRadHQ\PHPStan\Tests\TestCase;
 
 #[CoversClass(PHPStanServiceProvider::class)]
 #[Group('Unit')]
@@ -57,10 +57,10 @@ final class ServiceProviderTest extends TestCase
     public function test_strict_types_are_enforced(): void
     {
         $reflectionClass = new ReflectionClass($this);
-        $filename = $reflectionClass->getFileName();
 
-        self::assertIsString($filename);
+        self::assertIsString($filename = $reflectionClass->getFileName());
 
+        /** @var non-empty-string $filename */
         $content = file_get_contents($filename);
 
         self::assertIsString($content);

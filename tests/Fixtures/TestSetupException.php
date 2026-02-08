@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Fixtures;
+namespace TeamRadHQ\PHPStan\Tests\Fixtures;
 
 use Exception;
 use Throwable;

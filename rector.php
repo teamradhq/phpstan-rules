@@ -9,6 +9,7 @@ use Rector\PHPUnit\Set\PHPUnitSetList;
 use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
 use Rector\TypeDeclaration\Rector\StmtsAwareInterface\DeclareStrictTypesRector;
+use RectorLaravel\Rector\Class_\AnonymousMigrationsRector;
 use RectorLaravel\Set\LaravelSetList;
 
 return RectorConfig::configure()
@@ -23,6 +24,7 @@ return RectorConfig::configure()
     ->withSkip([
         PreferPHPUnitThisCallRector::class,
         LocallyCalledStaticMethodToNonStaticRector::class,
+        AnonymousMigrationsRector::class => __DIR__ . '/test/Fixtures/Migrations',
     ])
     ->withPreparedSets(
         deadCode: true,
