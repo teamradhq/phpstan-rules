@@ -1,0 +1,22 @@
+{
+    "compilerOptions": {
+        "baseUrl": ".",
+        "target": "ESNext",
+        "module": "ESNext",
+         "types": [
+             "node",
+             "@types/alpinejs",
+             "./resources/js/global.d.ts",
+         ],
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "strict": true,
+        "skipLibCheck": true,
+        "moduleResolution": "Node",
+        "paths": {
+            "src/*": ["src/*"],
+            "tests/*": ["tests/cypress/*"]
+        }
+    },
+    "include": ["**/*.ts"],
+}

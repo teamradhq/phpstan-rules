@@ -1,0 +1,12 @@
+parameters:
+  level: 10
+  treatPhpDocTypesAsCertain: false
+  paths:
+    - ./app
+    - ./bootstrap
+    - ./config
+    - ./database
+    - ./public
+    - ./resources/views
+    - ./routes
+    - ./tests
