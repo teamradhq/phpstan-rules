@@ -1,6 +1,3 @@
-includes:
-  - vendor/larastan/larastan/extension.neon
-
 parameters:
   level: max
 
@@ -9,28 +6,19 @@ parameters:
     - ./config
     - ./tests
 
-  # Stricter type checking
   treatPhpDocTypesAsCertain: false
-  checkMissingIterableValueType: true
-  checkGenericClassInNonGenericObjectType: true
   checkMissingCallableSignature: true
   checkUninitializedProperties: true
   checkDynamicProperties: true
   checkTooWideReturnTypesInProtectedAndPublicMethods: true
   checkImplicitMixed: true
   checkBenevolentUnionTypes: true
-
-  # Report unused declarations
-  checkUnusedPrivateMethods: true
-  checkUnusedPrivateProperties: true
-
-  # Additional strictness
   reportUnmatchedIgnoredErrors: true
   reportWrongPhpDocTypeInVarTag: true
   reportMaybesInMethodSignatures: true
   reportStaticMethodSignatures: true
+  reportAlwaysTrueInLastCondition: true
 
-  # Exceptions
   exceptions:
     check:
       missingCheckedExceptionInThrows: true
@@ -40,10 +28,3 @@ parameters:
       - RuntimeException
       - InvalidArgumentException
       - LogicException
-
-  # Bleeding edge features for maximum strictness
-  edgeCasesGenericClassReflection: true
-  reportAlwaysTrueInLastCondition: true
-
-  ignoreErrors:
-    # Add specific ignores as needed

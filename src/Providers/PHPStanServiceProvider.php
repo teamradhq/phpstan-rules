@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace TeamRadHQ\PHPStanRules;
+namespace TeamRadHQ\PHPStan\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
-class PHPStanRulesServiceProvider extends ServiceProvider
+class PHPStanServiceProvider extends ServiceProvider
 {
     /**
      * Register services.
@@ -14,7 +14,7 @@ class PHPStanRulesServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(
-            __DIR__.'/../config/phpstan-rules.php',
+            __DIR__ . '/../../config/phpstan-rules.php',
             'phpstan-rules'
         );
     }
@@ -26,11 +26,11 @@ class PHPStanRulesServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->publishes([
-                __DIR__.'/../config/phpstan-rules.php' => config_path('phpstan-rules.php'),
+                __DIR__ . '/../config/phpstan-rules.php' => config_path('phpstan-rules.php'),
             ], 'phpstan-rules-config');
 
             $this->publishes([
-                __DIR__.'/../database/migrations' => database_path('migrations'),
+                __DIR__ . '/../database/migrations' => database_path('migrations'),
             ], 'phpstan-rules-migrations');
         }
     }
